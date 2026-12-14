@@ -35,14 +35,12 @@
             </div>
             <p><span class="jlptDiff">(Hardest)</span></p>
         </div>
-<!--
-        <h2>Type Test</h2>
+<h2>Type Test</h2>
         <div class="routerLinksContainer">
             <RouterLink to="Typetest" class="routerLink">
                 Start
             </RouterLink>
-        </div>
--->       
+        </div>       
         <br>
         <br>
     </div>
