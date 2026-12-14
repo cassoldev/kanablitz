@@ -18,9 +18,14 @@
         <div v-if="!finished" class="tt-echo">{{ raw.slice(wordStart) }}&nbsp;</div>
 
         <div v-else class="tt-result">
+            <div class="big"><b>{{ wpm }}</b><small>wpm</small></div>
+            <div class="big"><b>{{ accuracy }}%</b><small>precisão</small></div>
             <div><b>{{ kpm }}</b><small>kana/min</small></div>
-            <div><b>{{ accuracy }}%</b><small>precisão</small></div>
+            <div><b>{{ tokens.length }}</b><small>palavras</small></div>
+            <div><b>{{ keys - errors }}/{{ keys }}</b><small>kana certos</small></div>
+            <div><b>{{ errors }}</b><small>erros</small></div>
             <div><b>{{ seconds }}s</b><small>tempo</small></div>
+            <div><b>{{ difficulty }}</b><small>modo</small></div>
         </div>
 
         <input ref="input" class="tt-input" type="text" autocomplete="off" autocapitalize="off"
@@ -111,6 +116,7 @@ export default {
             const min = ((this.ended || this.now) - this.started) / 60000;
             return min > 0 ? Math.round(this.typed.length / min) : 0;
         },
+        wpm() { return Math.round(this.tokens.length / ((this.ended - this.started) / 60000)); },
         accuracy() { return this.keys ? Math.round((1 - this.errors / this.keys) * 100) : 100; },
         wordStart() { return this.typed.lastIndexOf(' ') + 1; },
         // one cell per shown character; kana map 1:1 to typed kana, kanji words are judged as a whole
@@ -190,8 +196,9 @@ export default {
 .tt-modes button small { display: block; font-size: 0.7rem; }
 .tt-modes button.on { color: #e2b714; }
 .tt-input { position: absolute; opacity: 0; pointer-events: none; }
-.tt-result { display: flex; gap: 48px; justify-content: center; }
-.tt-result b { display: block; font-size: 3rem; color: #e2b714; }
+.tt-result { display: flex; flex-wrap: wrap; gap: 28px 48px; justify-content: center; }
+.tt-result .big b { font-size: 3.4rem; }
+.tt-result b { display: block; font-size: 1.8rem; color: #e2b714; }
 .tt-hint { margin-top: 32px; text-align: center; font-size: 0.85rem; }
 @keyframes tt-blink { 50% { opacity: 0; } }
 </style>
