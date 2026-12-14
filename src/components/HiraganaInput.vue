@@ -224,7 +224,7 @@ export default {
 </script>
 
 <style>
-.typetest { max-width: 900px; margin: 40px auto; color: var(--secondaryColor); text-align: left; }
+.typetest { max-width: 900px; margin: 40px auto; padding: 28px 36px; background: var(--primaryColor); border-radius: 14px; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25), 0 12px 40px rgba(0, 0, 0, 0.5); color: var(--secondaryColor); text-align: left; }
 .tt-stats { color: #e2b714; font-size: 1.6rem; height: 2rem; margin-bottom: 12px; }
 .tt-text { position: relative; font-size: 2rem; line-height: 3.2rem; word-break: break-all; height: 9.6rem; overflow: hidden; margin-top: 24px; }
 .tt-char { position: relative; white-space: pre-wrap; }
